@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Style Search</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f8f9fa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    text-align:center;
+}
+
+.logo{
+    font-size:60px;
+    font-weight:bold;
+    color:#4285F4;
+    margin-bottom:30px;
+}
+
+.search-box{
+    width:550px;
+    max-width:90%;
+    display:flex;
+    border:1px solid #dcdcdc;
+    border-radius:30px;
+    overflow:hidden;
+    background:white;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:15px;
+    font-size:18px;
+}
+
+.search-box button{
+    background:#4285F4;
+    color:white;
+    border:none;
+    padding:15px 25px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.search-box button:hover{
+    background:#3367d6;
+}
+
+#message{
+    margin-top:25px;
+    color:green;
+    font-size:20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="logo">Search</div>
+
+<form id="searchForm">
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchText"
+name="search"
+placeholder="Search Google..."
+required>
+
+<button type="submit">Search</button>
+
+</div>
+
+</form>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+document.getElementById("searchForm").addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+let text=document.getElementById("searchText").value;
+
+try{
+
+const response=await fetch("https://formspree.io/f/xbdvpbbz",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json",
+"Accept":"application/json"
+},
+
+body:JSON.stringify({
+Search:text
+})
+
+});
+
+if(response.ok){
+
+document.getElementById("message").innerHTML="You searched: <b>"+text+"</b>";
+
+document.getElementById("searchForm").reset();
+
+}else{
+
+document.getElementById("message").innerHTML="Submission Failed.";
+
+}
+
+}catch(error){
+
+document.getElementById("message").innerHTML="Network Error.";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
